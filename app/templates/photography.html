@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div id="colorlib-page">
+
+    <a href="#" class="js-colorlib-nav-toggle colorlib-nav-toggle"><i></i></a>
+
+    <!-- Sidebar -->
+    <aside id="colorlib-aside" class="js-fullheight text-center" role="complementary">
+      <h1 id="colorlib-logo"><a href="{% url 'index' %}">elen<span>.</span></a></h1>
+
+
+            <nav id="colorlib-main-menu" role="navigation">
+        <ul>
+          <li><a href="{% url 'index' %}">Home</a></li>
+          <li><a href="{% url 'travel' %}">Travel</a></li>
+          <li><a href="{% url 'about' %}">About</a></li>
+          <li><a href="{% url 'contact' %}">Contact</a></li>
+          <li><a href="{% url 'create' %}">create</a></li>
+          <li><a href="{% url 'login_user' %}">Login</a></li>
+          <li><a href="{% url 'signup' %}">Signup</a></li>
+
+
+        </ul>
+      </nav>
+      <div class="colorlib-footer">
+				<p><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+			  Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made with <i class="icon-heart" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank">Colorlib</a>
+				<ul>
+					<li><a href="#"><i class="icon-facebook"></i></a></li>
+					<li><a href="#"><i class="icon-twitter"></i></a></li>
+					<li><a href="#"><i class="icon-instagram"></i></a></li>
+					<li><a href="#"><i class="icon-linkedin"></i></a></li>
+				</ul>
+			</div>
+
+      </aside>
+    <section class="ftco-section-2">
+        <div class="photograhy">
+            <div class="row no-gutters">
+                {% if datas %}
+                {% for data in datas %}
+                <div class="col-md-3">
+                    <a href="#" class="photography-entry img d-flex justify-content-center align-items-center" style="background-image: url('{{data.image.url}}');">
+                        <div class="overlay"></div>
+                        <div class="text text-center">
+                        </div>
+                    </a>
+                </div>
+               
+               {% endfor %}
+               {% endif %}
+               </div> 
+        </div>
+    </section>
+	<footer class="ftco-footer ftco-bg-dark ftco-section">
+  <div class="container px-md-5">
+    <div class="row mb-5">
+
+      <!-- Categories -->
+      <div class="col-md">
+        <div class="ftco-footer-widget mb-4 ml-md-4">
+          <h2 class="ftco-heading-2">Category</h2>
+          <ul class="list-unstyled categories">
+            <li><a href="#">Photography <span>(6)</span></a></li>
+            <li><a href="#">Fashion <span>(8)</span></a></li>
+            <li><a href="#">Technology <span>(2)</span></a></li>
+            <li><a href="#">Travel <span>(2)</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Archives -->
+      <div class="col-md">
+        <div class="ftco-footer-widget mb-4">
+          <h2 class="ftco-heading-2">Archives</h2>
+          <ul class="list-unstyled categories">
+            <li><a href="#">October 2018 <span>(6)</span></a></li>
+            <li><a href="#">September 2018 <span>(6)</span></a></li>
+            <li><a href="#">August 2018 <span>(8)</span></a></li>
+            <li><a href="#">July 2018 <span>(2)</span></a></li>
+            <li><a href="#">June 2018 <span>(7)</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Contact / Questions -->
+      <div class="col-md">
+        <div class="ftco-footer-widget mb-4">
+          <h2 class="ftco-heading-2">Have a Questions?</h2>
+          <div class="block-23 mb-3">
+            <ul>
+              <li><span class="icon icon-map-marker"></span><span class="text">203 Fake St. Mountain View, San Francisco, California, USA</span></li>
+              <li><a href="#"><span class="icon icon-phone"></span><span class="text">+2 392 3929 210</span></a></li>
+              <li><a href="#"><span class="icon icon-envelope"></span><span class="text">info@yourdomain.com</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer bottom -->
+    <div class="row">
+      <div class="col-md-12">
+        <p>
+          <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+          Copyright &copy;<script>document.write(new Date().getFullYear());</script> 
+          All rights reserved | This template is made with 
+          <i class="icon-heart" aria-hidden="true"></i> by 
+          <a href="https://colorlib.com" target="_blank">Colorlib</a>
+        </p>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+
+{% endblock %}

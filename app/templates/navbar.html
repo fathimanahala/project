@@ -1,0 +1,59 @@
+{% load static %}
+
+<a href="#" class="js-colorlib-nav-toggle colorlib-nav-toggle">
+    <i></i>
+</a>
+
+<aside id="colorlib-aside" class="js-fullheight text-center" role="complementary">
+
+    <h1 id="colorlib-logo">
+        <a href="{% url 'index' %}">elen<span>.</span></a>
+    </h1>
+
+    <nav id="colorlib-main-menu" role="navigation">
+        <ul>
+            <li class="colorlib-active">
+                <a href="{% url 'index' %}">Home</a>
+            </li>
+           
+            
+            <li>
+                <a href="{% url 'fashion' %}">Fashion</a>
+            </li>
+            <li>
+                <a href="{% url 'about' %}">About</a>
+            </li>
+            <li>
+                <a href="{% url 'contact' %}">Contact</a>
+            </li>
+            <li>
+                <a href="{% url 'create' %}">Create</a>
+            </li>
+            <li>
+                <li><a href="{% url 'signup' %}">Signup</a></li>
+
+                <a href="{% url 'login_user' %}">Login</a>
+            </li>
+
+            
+        </ul>
+    </nav>
+
+    <div class="colorlib-footer">
+        <p>
+            Copyright &copy;
+            <script>document.write(new Date().getFullYear());</script>
+            All rights reserved | This template is made with
+            <i class="icon-heart" aria-hidden="true"></i>
+            by <a href="https://colorlib.com" target="_blank">Colorlib</a>
+        </p>
+
+        <ul>
+            <li><a href="#"><i class="icon-facebook"></i></a></li>
+            <li><a href="#"><i class="icon-twitter"></i></a></li>
+            <li><a href="#"><i class="icon-instagram"></i></a></li>
+            <li><a href="#"><i class="icon-linkedin"></i></a></li>
+        </ul>
+    </div>
+
+</aside>

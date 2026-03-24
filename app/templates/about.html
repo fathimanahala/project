@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div id="colorlib-page">
+
+    <a href="#" class="js-colorlib-nav-toggle colorlib-nav-toggle"><i></i></a>
+
+    <!-- Sidebar -->
+    <aside id="colorlib-aside" class="js-fullheight text-center" role="complementary">
+      <h1 id="colorlib-logo"><a href="{% url 'index' %}">elen<span>.</span></a></h1>
+
+
+<nav id="colorlib-main-menu" role="navigation">
+        <ul>
+          
+          <li><a href="{% url 'index' %}">Home</a></li>
+          <li><a href="{% url 'photography' %}">Photography</a></li>
+          <li class="colorlib-active"><a href="{% url 'about' %}">About</a></li>
+          <li><a href="{% url 'contact' %}">Contact</a></li>
+          <li><a href="{% url 'create' %}">create</a></li>
+          <li><a href="{% url 'signup' %}">Signup</a></li>
+          <li><a href="{% url 'login_user' %}">Login</a></li>
+
+
+        </ul>
+      </nav>
+
+
+    <div class="colorlib-footer">
+				<p><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+			  Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made with <i class="icon-heart" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank">Colorlib</a>
+				<ul>
+					<li><a href="#"><i class="icon-facebook"></i></a></li>
+					<li><a href="#"><i class="icon-twitter"></i></a></li>
+					<li><a href="#"><i class="icon-instagram"></i></a></li>
+					<li><a href="#"><i class="icon-linkedin"></i></a></li>
+				</ul>
+			</div>
+
+      </aside>
+
+<div class="hero-wrap hero-wrap-2 js-fullheight"
+     style="background-image: url('{% static "images/bg_4.jpg" %}');"
+     data-stellar-background-ratio="0.5">
+
+    <div class="overlay"></div>
+
+    <div class="js-fullheight d-flex justify-content-center align-items-center">
+        <div class="col-md-8 text text-center">
+            <div class="img mb-4"
+                 style="background-image: url('{% static "images/author.jpg" %}');"></div>
+
+            <div class="desc">
+                <h2 class="subheading">Hello I'm</h2>
+                <h1 class="mb-4">Elen Henderson</h1>
+                <p class="mb-4">I am A Blogger...</p>
+
+                <ul class="ftco-social mt-3">
+                    <li class="ftco-animate"><a href="#"><span class="icon-twitter"></span></a></li>
+                    <li class="ftco-animate"><a href="#"><span class="icon-facebook"></span></a></li>
+                    <li class="ftco-animate"><a href="#"><span class="icon-instagram"></span></a></li>
+                </ul>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

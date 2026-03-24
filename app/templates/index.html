@@ -1,0 +1,255 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div id="colorlib-page">
+
+    <a href="#" class="js-colorlib-nav-toggle colorlib-nav-toggle"><i></i></a>
+
+    <!-- Sidebar -->
+    <aside id="colorlib-aside" class="js-fullheight text-center" role="complementary">
+      <h1 id="colorlib-logo"><a href="{% url 'index' %}">elen<span>.</span></a></h1>
+
+      <nav id="colorlib-main-menu" role="navigation">
+        <ul>
+          <li class="colorlib-active"><a href="{% url 'index' %}">Home</a></li>
+          <li><a href="{% url 'photography' %}">Photography</a></li>
+          <li><a href="{% url 'about' %}">About</a></li>
+          <li><a href="{% url 'contact' %}">Contact</a></li>
+          <li><a href="{% url 'create' %}">Create</a></li>
+          <li><a href="{% url 'signup' %}">Signup</a></li>
+          <li><a href="{% url 'login_user' %}">Login</a></li>
+        </ul>
+      </nav>
+
+      <div class="colorlib-footer">
+        <p>
+          Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made with <i class="icon-heart" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank">Colorlib</a>
+        </p>
+        <ul>
+          <li><a href="#"><i class="icon-facebook"></i></a></li>
+          <li><a href="#"><i class="icon-twitter"></i></a></li>
+          <li><a href="#"><i class="icon-instagram"></i></a></li>
+          <li><a href="#"><i class="icon-linkedin"></i></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Hero / Banner -->
+    <div class="hero-wrap js-fullheight"
+         style="background-image: url('{% static "images/bg_1.jpg" %}');"
+         data-stellar-background-ratio="0.5">
+        <div class="overlay"></div>
+
+        <div class="js-fullheight d-flex justify-content-center align-items-center">
+            <div class="col-md-8 text text-center">
+                <div class="img mb-4"
+                     style="background-image: url('{% static "images/author.jpg" %}');"></div>
+
+                <div class="desc">
+                    <h2 class="subheading">Hello I'm</h2>
+                    <h1 class="mb-4">Elen Henderson</h1>
+
+                    <p class="mb-4">
+                        I am A Blogger Far far away, behind the word mountains,
+                        far from the countries Vokalia and Consonantia, there live
+                        the blind texts.
+                    </p>
+
+                    <p>
+                        <a href="#" class="btn-custom">
+                            More About Me
+                            <span class="ion-ios-arrow-forward"></span>
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Articles Section -->
+    <section class="ftco-section">
+        <div class="container">
+            <div class="row">
+
+                {% for data in datas %}
+                <div class="col-md-4">
+                    <div class="blog-entry ftco-animate">
+
+                        {% if data.image %}
+                        <a href="#" class="img img-2"
+                           style="background-image: url('{{ data.image.url }}');"></a>
+                        {% endif %}
+
+                        <div class="text text-2 pt-2 mt-3">
+                            <span class="category mb-3 d-block">
+                                <a href="#">{{ data.category }}</a>
+                            </span>
+
+                            <h3 class="mb-4">{{ data.title }}</h3>
+
+                            <p class="mb-4">{{ data.content }}</p>
+
+                            <!-- LIKE / DISLIKE -->
+                            <div class="mb-2" style="display:flex; gap:15px; align-items:center; font-size:16px;">
+                                {% if user.is_authenticated %}
+                                    <a href="{% url 'like_blog' data.id %}" style="text-decoration:none; color:#555;">
+                                        <i class="fa fa-thumbs-up"></i> {{ data.total_likes }}
+                                    </a>
+                                    <a href="{% url 'dislike_blog' data.id %}" style="text-decoration:none; color:#555;">
+                                        <i class="fa fa-thumbs-down"></i> {{ data.total_dislikes }}
+                                    </a>
+                                {% else %}
+                                    <span style="font-size:14px; color:#555;">
+                                        <a href="{% url 'login_user' %}">Login</a> to like/dislike
+                                    </span>
+                                {% endif %}
+                            </div>
+
+                            <!-- COMMENT TOGGLE -->
+                            <div class="comment-toggle">
+                                <input type="checkbox" id="toggle-comment-{{ data.id }}" class="toggle-checkbox" />
+                                <label for="toggle-comment-{{ data.id }}" class="btn btn-sm btn-outline-primary mt-2" style="border-radius:20px; cursor:pointer;">
+                                    <i class="icon-comments"></i> Comments
+                                </label>
+
+                                <!-- COMMENTS SECTION -->
+                                <div class="comments-section">
+                                    
+                                        {% for comment in comments %}
+                                            {% if comment.blog_id == data.id %}
+                                                <div class="comment-item" style="margin-bottom:10px; padding:5px; border-bottom:1px solid #eee;">
+                                                    <div style="display:flex; align-items:center;">
+                                                        <div style="margin-right:10px;">
+                                                            <img src="{% static 'images/user_icon.png' %}" alt="User" style="width:30px; height:30px; border-radius:50%;">
+                                                        </div>
+                                                        <div>
+                                                            <strong>{{ comment.user.username }}</strong>
+                                                            <span style="font-size:11px; color:gray;">• {{ comment.created_at|date:"M d, Y H:i" }}</span>
+                                                            <p style="margin:2px 0;">{{ comment.text }}</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            {% endif %}
+                                        {% endfor %}
+                                        {% if not blog_has_comments %}
+                                            <p style="font-size:13px;">No comments yet</p>
+                                        {% endif %}
+                                   
+                                    {% if user.is_authenticated %}
+                                    <form method="post" style="margin-top:10px;">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="blog_id" value="{{ data.id }}">
+                                        <div style="display:flex; align-items:center;">
+                                            <input type="text" name="text" placeholder="Add a comment..."
+                                                   required style="flex:1; padding:5px 10px; border-radius:20px; border:1px solid #ccc;">
+                                            <button type="submit" class="btn btn-sm btn-primary ml-2" style="border-radius:20px;">
+                                                <i class="icon-paper-plane"></i> Post
+                                            </button>
+                                        </div>
+                                    </form>
+                                    {% else %}
+                                    <p style="font-size:13px;">
+                                        <a href="{% url 'login_user' %}">Login</a> to comment
+                                    </p>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <br>
+
+                            <!-- EDIT / DELETE -->
+                           {% if request.user.is_authenticated and request.user.id == data.user.id or request.user.is_superuser %}
+    <a href="{% url 'edit_blog' data.id %}" class="btn btn-primary btn-sm">Edit</a>
+    <a href="{% url 'delete_blog' data.id %}" class="btn btn-danger btn-sm"
+       onclick="return confirm('Are you sure?');">Delete</a>
+{% endif %}
+
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="ftco-footer ftco-bg-dark ftco-section">
+      <div class="container px-md-5">
+        <div class="row mb-5">
+
+          <!-- Categories -->
+          <div class="col-md">
+            <div class="ftco-footer-widget mb-4 ml-md-4">
+              <h2 class="ftco-heading-2">Category</h2>
+              <ul class="list-unstyled categories">
+                <li><a href="#">Photography <span>(6)</span></a></li>
+                <li><a href="#">Fashion <span>(8)</span></a></li>
+                <li><a href="#">Technology <span>(2)</span></a></li>
+                <li><a href="#">Travel <span>(2)</span></a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Archives -->
+          <div class="col-md">
+            <div class="ftco-footer-widget mb-4">
+              <h2 class="ftco-heading-2">Archives</h2>
+              <ul class="list-unstyled categories">
+                <li><a href="#">October 2018 <span>(6)</span></a></li>
+                <li><a href="#">September 2018 <span>(6)</span></a></li>
+                <li><a href="#">August 2018 <span>(8)</span></a></li>
+                <li><a href="#">July 2018 <span>(2)</span></a></li>
+                <li><a href="#">June 2018 <span>(7)</span></a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Contact / Questions -->
+          <div class="col-md">
+            <div class="ftco-footer-widget mb-4">
+              <h2 class="ftco-heading-2">Have a Questions?</h2>
+              <div class="block-23 mb-3">
+                <ul>
+                  <li><span class="icon icon-map-marker"></span><span class="text">203 Fake St. Mountain View, San Francisco, California, USA</span></li>
+                  <li><a href="#"><span class="icon icon-phone"></span><span class="text">+2 392 3929 210</span></a></li>
+                  <li><a href="#"><span class="icon icon-envelope"></span><span class="text">info@yourdomain.com</span></a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Footer bottom -->
+        <div class="row">
+          <div class="col-md-12">
+            <p>
+              Copyright &copy;<script>document.write(new Date().getFullYear());</script> 
+              All rights reserved | This template is made with 
+              <i class="icon-heart" aria-hidden="true"></i> by 
+              <a href="https://colorlib.com" target="_blank">Colorlib</a>
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </footer>
+
+</div>
+
+<!-- CSS for checkbox toggle -->
+<style>
+.toggle-checkbox {
+    display: none;
+}
+.comment-toggle .comments-section {
+    display: none;
+    margin-top: 10px;
+}
+.toggle-checkbox:checked + label + .comments-section {
+    display: block;
+}
+</style>
+
+{% endblock %}

@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+{% block content %}
+<div id="colorlib-page">
+
+    <a href="#" class="js-colorlib-nav-toggle colorlib-nav-toggle"><i></i></a>
+
+    <!-- Sidebar -->
+    <aside id="colorlib-aside" class="js-fullheight text-center" role="complementary">
+      <h1 id="colorlib-logo"><a href="{% url 'index' %}">elen<span>.</span></a></h1>
+
+      <nav id="colorlib-main-menu" role="navigation">
+        <ul>
+          <li><a href="{% url 'index' %}">Home</a></li>
+          <li><a href="{% url 'photography' %}">Photography</a></li>
+          <li><a href="{% url 'about' %}">About</a></li>
+          <li class="colorlib-active"><a href="{% url 'contact' %}">Contact</a></li>
+          <li><a href="{% url 'create' %}">Create</a></li>
+          <li><a href="{% url 'signup' %}">Signup</a></li>
+          <li><a href="{% url 'login_user' %}">Login</a></li>
+        </ul>
+      </nav>
+
+      <div class="colorlib-footer">
+        <p>
+          Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made with <i class="icon-heart" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank">Colorlib</a>
+        </p>
+        <ul>
+          <li><a href="#"><i class="icon-facebook"></i></a></li>
+          <li><a href="#"><i class="icon-twitter"></i></a></li>
+          <li><a href="#"><i class="icon-instagram"></i></a></li>
+          <li><a href="#"><i class="icon-linkedin"></i></a></li>
+        </ul>
+      </div>
+    </aside>
+             
+    <section class="ftco-section contact-section">
+      <div class="container">
+        <div class="row d-flex mb-5 contact-info">
+          <div class="col-md-12 mb-4">
+            <h2 class="h4 font-weight-bold">Contact Information</h2>
+          </div>
+          <div class="w-100"></div>
+          <div class="col-md-3">
+            <p><span>Address:</span> 198 West 21th Street, Suite 721 New York NY 10016</p>
+          </div>
+          <div class="col-md-3">
+            <p><span>Phone:</span> <a href="tel://1234567920">+ 1235 2355 98</a></p>
+          </div>
+          <div class="col-md-3">
+            <p><span>Email:</span> <a href="mailto:info@yoursite.com">info@yoursite.com</a></p>
+          </div>
+          <div class="col-md-3">
+            <p><span>Website</span> <a href="#">yoursite.com</a></p>
+          </div>
+        </div>
+
+        <div class="row block-9">
+          <div class="col-md-6 order-md-last pr-md-5">
+
+            <!-- Contact Form using Django ModelForm -->
+            <form method="POST">
+              {% csrf_token %}
+              {{ form.as_p }}
+
+              <div class="form-group">
+    <button type="submit" class="btn btn-primary py-3 px-5">Send Message</button>
+  </div>
+            </form>
+
+          </div>
+
+          <div class="col-md-6">
+            <div id="map"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="ftco-footer ftco-bg-dark ftco-section">
+      <div class="container px-md-5">
+        <div class="row mb-5">
+
+          <!-- Categories -->
+          <div class="col-md">
+            <div class="ftco-footer-widget mb-4 ml-md-4">
+              <h2 class="ftco-heading-2">Category</h2>
+              <ul class="list-unstyled categories">
+                <li><a href="#">Photography <span>(6)</span></a></li>
+                <li><a href="#">Fashion <span>(8)</span></a></li>
+                <li><a href="#">Technology <span>(2)</span></a></li>
+                <li><a href="#">Travel <span>(2)</span></a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Archives -->
+          <div class="col-md">
+            <div class="ftco-footer-widget mb-4">
+              <h2 class="ftco-heading-2">Archives</h2>
+              <ul class="list-unstyled categories">
+                <li><a href="#">October 2018 <span>(6)</span></a></li>
+                <li><a href="#">September 2018 <span>(6)</span></a></li>
+                <li><a href="#">August 2018 <span>(8)</span></a></li>
+                <li><a href="#">July 2018 <span>(2)</span></a></li>
+                <li><a href="#">June 2018 <span>(7)</span></a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Contact / Questions -->
+          <div class="col-md">
+            <div class="ftco-footer-widget mb-4">
+              <h2 class="ftco-heading-2">Have a Questions?</h2>
+              <div class="block-23 mb-3">
+                <ul>
+                  <li><span class="icon icon-map-marker"></span><span class="text">203 Fake St. Mountain View, San Francisco, California, USA</span></li>
+                  <li><a href="#"><span class="icon icon-phone"></span><span class="text">+2 392 3929 210</span></a></li>
+                  <li><a href="#"><span class="icon icon-envelope"></span><span class="text">info@yourdomain.com</span></a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Footer bottom -->
+        <div class="row">
+          <div class="col-md-12">
+            <p>
+              Copyright &copy;<script>document.write(new Date().getFullYear());</script> 
+              All rights reserved | This template is made with 
+              <i class="icon-heart" aria-hidden="true"></i> by 
+              <a href="https://colorlib.com" target="_blank">Colorlib</a>
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </footer>
+
+</div>
+{% endblock %}

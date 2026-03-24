@@ -1,0 +1,164 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+    /* ===== Layout (UNCHANGED) ===== */
+    #colorlib-page {
+        display: flex;
+        min-height: 50vh;
+    }
+    #colorlib-aside {
+        width: 270px;
+        flex-shrink: 0;
+    }
+    #colorlib-main {
+        padding-left: 90px;
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    /* ===== ORANGE FORM STYLE ===== */
+    .center-form {
+        width: 100%;
+        max-width: 450px;
+        padding: 25px;
+        background-color: #f8f8f8;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .center-form h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #000;
+    }
+
+    .center-form p {
+        margin-bottom: 15px;
+    }
+
+    .center-form input {
+        width: 100%;
+        padding: 10px;
+        border-radius: 4px;
+        border: 1px solid #ddd;
+        font-size: 15px;
+        background: #fff;
+    }
+
+    .center-form input:focus {
+        outline: none;
+        border-color: #f96d00;
+    }
+
+    .center-form button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+        border: none;
+        background-color: #f96d00;
+        color: white;
+        font-weight: 600;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    .center-form button:hover {
+        background-color: #e85d00;
+    }
+
+    .center-form a {
+        display: block;
+        text-align: center;
+        margin-top: 12px;
+        color: #f96d00;
+        text-decoration: none;
+    }
+
+    .center-form a:hover {
+        text-decoration: underline;
+    }
+
+    .msg, .errorlist {
+        text-align: center;
+        color: #28a745;
+        margin-bottom: 10px;
+        list-style: none;
+        padding: 0;
+    }
+
+    .errorlist {
+        color: red;
+    }
+</style>
+
+<div id="colorlib-page">
+
+    <!-- Sidebar -->
+    <aside id="colorlib-aside" class="js-fullheight text-center">
+        <h1 id="colorlib-logo">
+            <a href="{% url 'index' %}">elen<span>.</span></a>
+        </h1>
+
+        <nav id="colorlib-main-menu">
+            <ul>
+                <li><a href="{% url 'index' %}">Home</a></li>
+                <li><a href="{% url 'photography' %}">Photography</a></li>
+                <li><a href="{% url 'about' %}">About</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+                <li><a href="{% url 'create' %}">Create</a></li>
+                <li><a href="{% url 'login_user' %}">Login</a></li>
+                <li class="colorlib-active">
+                    <a href="{% url 'signup' %}">Signup</a>
+                </li>
+            </ul>
+        </nav>
+         <div class="colorlib-footer">
+            <p>
+                Copyright &copy;
+                <script>document.write(new Date().getFullYear());</script>
+                All rights reserved | Made with <i class="icon-heart"></i> by Colorlib
+            </p>
+            <ul>
+                <li><a href="#"><i class="icon-facebook"></i></a></li>
+                <li><a href="#"><i class="icon-twitter"></i></a></li>
+                <li><a href="#"><i class="icon-instagram"></i></a></li>
+                <li><a href="#"><i class="icon-linkedin"></i></a></li>
+            </ul>
+        </div>
+    </aside>
+
+
+    <!-- Main Content -->
+    <div id="colorlib-main">
+
+        <div class="center-form">
+            <h2>Signup</h2>
+
+            {% if msg %}
+                <div class="msg">{{ msg }}</div>
+            {% endif %}
+
+            {% if messages %}
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Signup</button>
+            </form>
+
+            <a href="{% url 'login_user' %}">
+                Already have an account? Login
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
